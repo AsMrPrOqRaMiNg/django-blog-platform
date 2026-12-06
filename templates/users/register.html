@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Qeydiyyat — Qələm{% endblock %}
+{% block content %}
+<div class="form-shell mx-auto">
+    <h1 class="h2 mb-3">Qeydiyyatdan keçin</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+        {{ form.as_p }}
+        <button class="btn btn-primary" type="submit">Hesab yarat</button>
+    </form>
+    <p class="mt-3 mb-0">Artıq hesabınız var? <a href="{% url 'login' %}">Daxil olun</a>.</p>
+</div>
+{% endblock %}

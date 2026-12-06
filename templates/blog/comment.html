@@ -1,0 +1,19 @@
+<div class="comment-card border-bottom py-3">
+    <div class="d-flex justify-content-between gap-3">
+        <div><a class="fw-semibold" href="{% url 'profile' comment.author.username %}">{{ comment.author.username }}</a><span class="text-muted small ms-2">{{ comment.created_at|date:"j F Y, H:i" }}</span></div>
+        {% if user == comment.author %}<form method="post" action="{% url 'comment_delete' comment.pk %}">{% csrf_token %}<button class="btn btn-sm btn-link text-danger p-0" type="submit">Sil</button></form>{% endif %}
+    </div>
+    <p class="mb-2 mt-2">{{ comment.body|linebreaksbr }}</p>
+    {% if user.is_authenticated %}
+    <details class="mb-2"><summary class="small text-primary">Cavab yaz</summary>
+        <form method="post" action="{% url 'comment_add' comment.post.slug %}" class="mt-2">
+            {% csrf_token %}<input type="hidden" name="parent" value="{{ comment.pk }}">
+            <textarea name="body" class="form-control mb-2" rows="2" required placeholder="Cavabınızı yazın..."></textarea>
+            <button type="submit" class="btn btn-sm btn-outline-primary">Göndər</button>
+        </form>
+    </details>
+    {% endif %}
+    {% for reply in comment.replies.all %}
+    <div class="ms-4 mt-3">{% include "blog/comment.html" with comment=reply %}</div>
+    {% endfor %}
+</div>

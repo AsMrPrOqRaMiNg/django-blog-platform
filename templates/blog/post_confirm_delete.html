@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Yazını sil — Qələm{% endblock %}
+{% block content %}
+<div class="form-shell mx-auto">
+    <h1 class="h2">Yazını silmək istəyirsiniz?</h1>
+    <p>“{{ object.title }}” yazısı birdəfəlik silinəcək.</p>
+    <form method="post">{% csrf_token %}<button class="btn btn-danger" type="submit">Bəli, sil</button> <a class="btn btn-outline-secondary" href="{% url 'post_detail' object.slug %}">İmtina et</a></form>
+</div>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Ana səhifə — Qələm{% endblock %}
+{% block content %}
+<section class="hero rounded-4 p-4 p-lg-5 mb-5">
+    <span class="eyebrow">Sözün gücü ilə</span>
+    <h1 class="display-5 fw-bold mt-2">Oxu, yaz, paylaş.</h1>
+    <p class="lead mb-0">Azərbaycan dilində maraqlı fikirlər və hekayələr üçün açıq məkan.</p>
+</section>
+{% if featured_posts %}
+<section class="mb-5">
+    <div class="d-flex align-items-end justify-content-between mb-3">
+        <div><span class="eyebrow">Redaksiya seçimi</span><h2 class="h3 mb-0">Seçilmiş yazılar</h2></div>
+    </div>
+    <div class="row g-3">
+        {% for post in featured_posts %}
+        <div class="col-md-4">
+            <a class="feature-card d-block h-100 rounded-3 p-4 text-decoration-none" href="{% url 'post_detail' post.slug %}">
+                <span class="badge text-bg-warning mb-3">Seçilmiş</span>
+                <h3 class="h5 text-dark">{{ post.title }}</h3>
+                <p class="text-secondary mb-2">{{ post.summary|truncatewords:22 }}</p>
+                <span class="small text-muted">{{ post.author.username }}</span>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+<div class="row g-4">
+    <section class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h3 mb-0">{% if request.GET.q %}Axtarış nəticələri{% else %}Son yazılar{% endif %}</h2>
+            {% if request.GET.q %}<a href="{% url 'home' %}" class="small">Axtarışı təmizlə</a>{% endif %}
+        </div>
+        {% if posts %}
+        <div class="row g-4">
+            {% for post in posts %}
+            <div class="col-md-6">
+                <article class="card post-card h-100 border-0 shadow-sm">
+                    {% if post.cover_image %}<a href="{% url 'post_detail' post.slug %}"><img src="{{ post.cover_image.url }}" class="card-img-top cover" alt="{{ post.title }}"></a>{% endif %}
+                    <div class="card-body d-flex flex-column p-4">
+                        {% if post.is_featured %}<span class="badge text-bg-warning align-self-start mb-2">Seçilmiş</span>{% endif %}
+                        {% if post.category %}<a class="eyebrow text-decoration-none mb-2" href="{% url 'home' %}?category={{ post.category.slug }}">{{ post.category.name }}</a>{% endif %}
+                        <h3 class="h5"><a class="text-dark text-decoration-none" href="{% url 'post_detail' post.slug %}">{{ post.title }}</a></h3>
+                        <p class="text-secondary">{{ post.summary|truncatewords:26 }}</p>
+                        <div class="small text-muted mt-auto">{{ post.created_at|date:"j F Y" }} · <a href="{% url 'profile' post.author.username %}">{{ post.author.username }}</a></div>
+                    </div>
+                </article>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+            <div class="empty-state rounded-3 p-5 text-center"><h3 class="h5">Yazı tapılmadı</h3><p class="mb-0">Axtarış və ya filtrləri dəyişərək yenidən cəhd edin.</p></div>
+        {% endif %}
+        {% if is_paginated %}
+        <nav class="mt-4" aria-label="Səhifələmə">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="{% querystring page=page_obj.previous_page_number %}">Əvvəlki</a></li>{% endif %}
+                <li class="page-item disabled"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+                {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="{% querystring page=page_obj.next_page_number %}">Növbəti</a></li>{% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+    </section>
+    <aside class="col-lg-4">
+        <div class="sidebar-box p-4 rounded-3 mb-3">
+            <h2 class="h5">Kateqoriyalar</h2>
+            <div class="d-flex flex-wrap gap-2">
+                {% for category in categories %}<a class="badge rounded-pill text-bg-light border text-decoration-none" href="{% url 'home' %}?category={{ category.slug }}">{{ category.name }}</a>{% empty %}<span class="text-muted small">Kateqoriya yoxdur.</span>{% endfor %}
+            </div>
+        </div>
+        <div class="sidebar-box p-4 rounded-3">
+            <h2 class="h5">Teqlər</h2>
+            <div class="d-flex flex-wrap gap-2">
+                {% for tag in tags %}<a class="badge rounded-pill text-bg-light border text-decoration-none" href="{% url 'home' %}?tag={{ tag.slug }}">#{{ tag.name }}</a>{% empty %}<span class="text-muted small">Teq yoxdur.</span>{% endfor %}
+            </div>
+        </div>
+    </aside>
+</div>
+{% endblock %}

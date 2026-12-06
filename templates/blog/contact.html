@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Əlaqə — Qələm{% endblock %}
+{% block content %}
+<div class="form-shell mx-auto">
+    <span class="eyebrow">Əlaqə</span>
+    <h1 class="h2 mt-2 mb-3">Bizə yazın</h1>
+    <p class="text-secondary">Sualınız, təklifiniz və ya əməkdaşlıq fikriniz varsa, mesaj göndərin.</p>
+    <form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary" type="submit">Mesajı göndər</button></form>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{% if object %}Yazını redaktə et{% else %}Yeni yazı{% endif %} — Qələm{% endblock %}
+{% block content %}
+<div class="form-shell mx-auto">
+    <h1 class="h2 mb-4">{% if object %}Yazını redaktə et{% else %}Yeni yazı yarat{% endif %}</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+        {{ form.as_p }}
+        <div class="d-flex gap-2"><button class="btn btn-primary" type="submit">Yadda saxla</button><a class="btn btn-outline-secondary" href="{% if object %}{% url 'post_detail' object.slug %}{% else %}{% url 'home' %}{% endif %}">Ləğv et</a></div>
+    </form>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/tinymce@7.9.1/tinymce.min.js"></script>
+<script>tinymce.init({selector: "textarea.rich-text", menubar: false, plugins: "lists link", toolbar: "undo redo | blocks | bold italic underline | bullist numlist | link", height: 420});</script>
+{% endblock %}

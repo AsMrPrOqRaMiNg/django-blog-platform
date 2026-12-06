@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Daxil ol — Qələm{% endblock %}
+{% block content %}
+<div class="form-shell mx-auto">
+    <h1 class="h2 mb-3">Hesabınıza daxil olun</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+        {{ form.as_p }}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="btn btn-primary" type="submit">Daxil ol</button>
+    </form>
+    <p class="mt-3 mb-0">Hesabınız yoxdur? <a href="{% url 'register' %}">Qeydiyyatdan keçin</a>.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ profile_user.username }} — Qələm{% endblock %}
+{% block content %}
+<section class="profile-header rounded-4 p-4 p-md-5 mb-5">
+    <div class="d-flex flex-column flex-md-row align-items-center align-items-md-start gap-4">
+        <img class="avatar" src="{% if profile.avatar %}{{ profile.avatar.url }}{% else %}{% static 'images/avatar.svg' %}{% endif %}" alt="{{ profile_user.username }} profil şəkli">
+        <div class="text-center text-md-start flex-grow-1">
+            <h1 class="h2 mb-1">{{ profile_user.get_full_name|default:profile_user.username }}</h1>
+            <p class="text-muted">@{{ profile_user.username }}</p>
+            {% if profile.bio %}<p class="mb-3">{{ profile.bio|linebreaksbr }}</p>{% endif %}
+            <div class="d-flex justify-content-center justify-content-md-start flex-wrap gap-3">
+                {% if profile.github_url %}<a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}
+                {% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>{% endif %}
+                {% if profile.website_url %}<a href="{{ profile.website_url }}" target="_blank" rel="noopener noreferrer">Veb-sayt</a>{% endif %}
+            </div>
+        </div>
+        {% if user == profile_user %}<a class="btn btn-outline-primary" href="{% url 'profile_edit' %}">Profili redaktə et</a>{% endif %}
+    </div>
+</section>
+<section>
+    <h2 class="h3 mb-3">Yazıları ({{ page_obj.paginator.count }})</h2>
+    {% if posts %}
+    <div class="row g-4">
+        {% for post in posts %}
+        <div class="col-md-6 col-lg-4">
+            <article class="card post-card h-100 border-0 shadow-sm">
+                {% if post.cover_image %}<a href="{% url 'post_detail' post.slug %}"><img src="{{ post.cover_image.url }}" class="card-img-top cover" alt="{{ post.title }}"></a>{% endif %}
+                <div class="card-body"><h3 class="h5"><a class="text-dark text-decoration-none" href="{% url 'post_detail' post.slug %}">{{ post.title }}</a></h3><p class="text-secondary">{{ post.summary|truncatewords:20 }}</p><span class="small text-muted">{{ post.created_at|date:"j F Y" }}</span></div>
+            </article>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}<p class="text-muted">Bu istifadəçinin hələ yazısı yoxdur.</p>{% endif %}
+    {% if page_obj.has_other_pages %}
+    <nav class="mt-4"><ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="{% querystring page=page_obj.previous_page_number %}">Əvvəlki</a></li>{% endif %}
+        <li class="page-item disabled"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+        {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="{% querystring page=page_obj.next_page_number %}">Növbəti</a></li>{% endif %}
+    </ul></nav>
+    {% endif %}
+</section>
+{% endblock %}

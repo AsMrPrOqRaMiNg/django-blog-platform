@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Haqqımızda — Qələm{% endblock %}
+{% block content %}
+<div class="content-page mx-auto">
+    <span class="eyebrow">Haqqımızda</span>
+    <h1 class="display-5 fw-bold mt-2">Fikirlər üçün açıq məkan</h1>
+    <p class="lead">Qələm Azərbaycan dilində yazan, oxuyan və biliklərini bölüşən hər kəs üçün yaradılmış bloq platformasıdır.</p>
+    <p>Burada texnologiya, mədəniyyət, gündəlik həyat və sizi düşündürən mövzular haqqında yazılar paylaşa bilərsiniz. İcma qaydalarına hörmətlə yanaşın və söhbətə qoşulun.</p>
+    <a class="btn btn-primary mt-2" href="{% url 'register' %}">İcmaya qoşul</a>
+</div>
+{% endblock %}
